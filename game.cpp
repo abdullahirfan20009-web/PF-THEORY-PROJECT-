@@ -323,8 +323,8 @@ int main(int argc, char* argv[]) {
 
     return 0;
 }
-// Added by: Muhammad Ahmad 
-// title: windows and agme setting
+// Added by: Muhammad Ahmad and Muhammad Abdullah
+// title: windows and game settings
 #include "util.h"
 #include <iostream>
 #include <string>
@@ -360,3 +360,105 @@ int passengerActive[PASSENGERS], passengerWaiting[PASSENGERS];
 // Step note 8: The following code continues this part of the taxi game.
 // Step note 9: The following code continues this part of the taxi game.
 int passengerOnboard[PASSENGERS], patience[PASSENGERS], reward[PASSENGERS];
+
+
+// Added By Abdullah and Ahmad
+// Title: Global Game State, Leaderboard Arrays & Helper Functions
+// Traffic information is also stored in arrays.
+
+// Step note 10: The following code continues this part of the taxi game.
+
+int carX[CARS], carY[CARS], carDirection[CARS];
+
+// Step note 11: The following code continues this part of the taxi game.
+
+// Step note 12: The following code continues this part of the taxi game.
+
+int carColor[CARS], carDelay[CARS];
+
+
+
+// Step note 13: The following code continues this part of the taxi game.
+
+string playerName = "", typedName = "";
+
+// Step note 14: The following code continues this part of the taxi game.
+
+// Step note 15: The following code continues this part of the taxi game.
+
+string message = "Enter your name and choose a taxi.";
+
+// Step note 16: The following code continues this part of the taxi game.
+
+int taxiX = 5, taxiY = 0, taxiChoice = 0;
+
+// Step note 17: The following code continues this part of the taxi game.
+
+// Step note 18: The following code continues this part of the taxi game.
+
+int points = 0, lives = 3, timeLeft = SHIFT_TIME;
+
+// Step note 19: The following code continues this part of the taxi game.
+
+int delivered = 0, missed = 0, carried = -1;
+
+// Step note 20: The following code continues this part of the taxi game.
+
+// Step note 21: The following code continues this part of the taxi game.
+
+int tick = 0, trafficClock = 0, passengerClock = 0;
+
+// Step note 22: The following code continues this part of the taxi game.
+
+int collisionLock = 0, messageClock = 0;
+
+// Step note 23: The following code continues this part of the taxi game.
+
+// Step note 24: The following code continues this part of the taxi game.
+
+bool gridVisible = false, autoDrive = false, scoreSaved = false;
+
+
+
+// Step note 25: The following code continues this part of the taxi game.
+
+string scoreNames[6];
+
+// Step note 26: The following code continues this part of the taxi game.
+
+// Step note 27: The following code continues this part of the taxi game.
+
+int scorePoints[6], scoreCount = 0;
+
+
+
+// Step note 28: The following code continues this part of the taxi game.
+
+int randomBetween(int low, int high) {
+
+return low + rand() % (high - low + 1);
+
+}
+
+
+
+// Step note 29: The following code continues this part of the taxi game.
+
+// Step note 30: The following code continues this part of the taxi game.
+
+bool inside(int x, int y) {
+
+return x >= 0 && x < COLS && y >= 0 && y < ROWS;
+
+}
+
+
+
+// Step note 31: The following code continues this part of the taxi game.
+
+bool samePlace(int x1, int y1, int x2, int y2) {
+
+return x1 == x2 && y1 == y2;
+
+}
+
