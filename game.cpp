@@ -323,3 +323,38 @@ int main(int argc, char* argv[]) {
 
     return 0;
 }
+#include "util.h"
+#include <iostream>
+#include <string>
+#include <cstdlib>
+using namespace std;
+
+// Window and game settings
+const int WIDTH = 1020, HEIGHT = 840;
+const int ROWS = 20, COLS = 20, CELL = 32;
+const int LEFT = 32, BOTTOM = 48;
+const int PASSENGERS = 5, CARS = 10;
+const int TARGET = 100, SHIFT_TIME = 180;
+
+// Simple numbers are used instead of enums.
+const int MENU = 0, PLAYING = 1, PAUSED = 2, HELP = 3, RESULTS = 4;
+const int ROAD = 0, BUILDING = 1, PARK = 2, HOSPITAL = 3, STATION = 4;
+const int UP = 0, DOWN = 1, LEFT_MOVE = 2, RIGHT_MOVE = 3;
+
+// Step note 1: The following code continues this part of the taxi game.
+int screen = MENU;
+// Step note 2: The following code continues this part of the taxi game.
+// Step note 3: The following code continues this part of the taxi game.
+int city[ROWS][COLS];
+
+// Passenger information is stored in simple parallel arrays.
+// Step note 4: The following code continues this part of the taxi game.
+int pickupX[PASSENGERS], pickupY[PASSENGERS];
+// Step note 5: The following code continues this part of the taxi game.
+// Step note 6: The following code continues this part of the taxi game.
+int destinationX[PASSENGERS], destinationY[PASSENGERS];
+// Step note 7: The following code continues this part of the taxi game.
+int passengerActive[PASSENGERS], passengerWaiting[PASSENGERS];
+// Step note 8: The following code continues this part of the taxi game.
+// Step note 9: The following code continues this part of the taxi game.
+int passengerOnboard[PASSENGERS], patience[PASSENGERS], reward[PASSENGERS];
