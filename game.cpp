@@ -1,7 +1,10 @@
 // ============================================================
 //  game.cpp  –  Rush Hour Game
 //  Department of Computing
-//
+//  Student Name: Muhammad Ahmad
+//  Student ID: 260201068
+//  Student Name: Muhammad Abdullah
+//  Student ID: 260201021
 //  HOW TO BUILD AND RUN:
 //    1. bash install-libraries.sh   (only needed once)
 //    2. make
@@ -441,7 +444,6 @@ return low + rand() % (high - low + 1);
 }
 
 
-
 // Step note 29: The following code continues this part of the taxi game.
 
 // Step note 30: The following code continues this part of the taxi game.
@@ -452,7 +454,8 @@ return x >= 0 && x < COLS && y >= 0 && y < ROWS;
 
 }
 
-
+// Added By: Muhammad Ahmad and Muhammad Abdullah
+// Title: UTILITY FUNCTIONS AND HELPER FUNCTIONS
 
 // Step note 31: The following code continues this part of the taxi game.
 
@@ -461,4 +464,53 @@ bool samePlace(int x1, int y1, int x2, int y2) {
 return x1 == x2 && y1 == y2;
 
 }
+
+// Step note 32: The following code continues this part of the taxi game.
+// Step note 33: The following code continues this part of the taxi game.
+int distanceBetween(int x1, int y1, int x2, int y2) {
+return abs(x1 - x2) + abs(y1 - y2);
+}
+
+// Step note 34: The following code continues this part of the taxi game.
+int pixelX(int x) { return LEFT + x * CELL;
+}
+// Step note 35: The following code continues this part of the taxi game.
+// Step note 36: The following code continues this part of the taxi game.
+int pixelY(int y) { return BOTTOM + y * CELL;
+}
+
+// Step note 37: The following code continues this part of the taxi game.
+void say(string text) {
+message = text;
+messageClock = 40;
+}
+
+// Step note 38: The following code continues this part of the taxi game.
+// Step note 39: The following code continues this part of the taxi game.
+void textAt(int x, int y, string text, int color) {
+DrawString(x, y, text, colors[color]);
+}
+
+// Step note 40: The following code continues this part of the taxi game.
+void centered(int x, int y, string text, int color) {
+DrawString(x - (int)text.length() * 4, y, text, colors[color]);
+}
+
+// Step note 41: The following code continues this part of the taxi game.
+void panel(int x, int y, int w, int h, int color) {
+DrawRoundRect(x, y, w, h, colors[color], 10);
+}
+
+// Step note 42: The following code continues this part of the taxi game.
+// Step note 43: The following code continues this part of the taxi game.
+void button(int x, int y, int w, int h, string title, int color) {
+panel(x, y, w, h, color);
+centered(x + w / 2, y + h / 2 - 5, title, BLACK);
+}
+
+// Step note 44: The following code continues this part of the taxi game.
+// -------------------- CITY --------------------
+
+// Step note 45: The following code continues this part of the taxi game.
+
 
