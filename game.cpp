@@ -589,3 +589,309 @@ else if (direction == DOWN) newY--;
 else if (direction == LEFT_MOVE) newX--;
 else if (direction == RIGHT_MOVE) newX++;
 }
+
+
+// Added By Ahmad
+// Title: PASSENGER MANAGEMENT, TRAFFIC SYSTEM & SCORE MANAGEMENT
+
+// Step note 56: The following code continues this part of the taxi game.
+// -------------------- PASSENGERS --------------------
+
+// Step note 57: The following code continues this part of the taxi game.
+// Step note 58: The following code continues this part of the taxi game.
+void resetPassenger(int i) {
+pickupX[i] = pickupY[i] = +1;
+destinationX[i] = destinationY[i] = +1;
+passengerActive[i] = 0;
+passengerWaiting[i] = 0;
+passengerOnboard[i] = 0;
+patience[i] = 0;
+reward[i] = 20;
+}
+
+// Step note 59: The following code continues this part of the taxi game.
+bool passengerUses(int x, int y) {
+for (int i = 0; i < PASSENGERS; i++) {
+if (passengerActive[i] && passengerWaiting[i] &&
+samePlace(pickupX[i], pickupY[i], x, y)) return true;
+
+if (passengerActive[i] && passengerOnboard[i] &&
+samePlace(destinationX[i], destinationY[i], x, y)) return true;
+}
+return false;
+}
+
+// Step note 60: The following code continues this part of the taxi game.
+// Step note 61: The following code continues this part of the taxi game.
+bool carUses(int x, int y) {
+for (int i = 0; i < CARS; i++)
+if (samePlace(carX[i], carY[i], x, y)) return true;
+return false;
+}
+
+// Step note 62: The following code continues this part of the taxi game.
+void randomRoad(int &x, int &y) {
+for (int tries = 0; tries < 500; tries++) {
+x = randomBetween(0, COLS - 1);
+y = randomBetween(0, ROWS - 1);
+
+if (isRoad(x, y) && !samePlace(x, y, taxiX, taxiY) &&
+!passengerUses(x, y) && !carUses(x, y)) return;
+}
+
+x = 5;
+y = 0;
+}
+
+// Step note 63: The following code continues this part of the taxi game.
+// Step note 64: The following code continues this part of the taxi game.
+void spawnPassenger(int i) {
+randomRoad(pickupX[i], pickupY[i]);
+randomRoad(destinationX[i], destinationY[i]);
+
+// Step note 65: The following code continues this part of the taxi game.
+int tries = 0;
+while (distanceBetween(pickupX[i], pickupY[i],
+destinationX[i], destinationY[i]) < 4 && tries < 100) {
+randomRoad(destinationX[i], destinationY[i]);
+tries++;
+}
+
+passengerActive[i] = 1;
+passengerWaiting[i] = 1;
+passengerOnboard[i] = 0;
+patience[i] = randomBetween(90, 160);
+reward[i] = randomBetween(18, 30);
+}
+
+// Step note 66: The following code continues this part of the taxi game.
+// Step note 67: The following code continues this part of the taxi game.
+int waitingCount() {
+// Step note 68: The following code continues this part of the taxi game.
+int total = 0;
+for (int i = 0; i < PASSENGERS; i++)
+if (passengerActive[i] && passengerWaiting[i]) total++;
+return total;
+}
+
+// Step note 69: The following code continues this part of the taxi game.
+// Step note 70: The following code continues this part of the taxi game.
+void replenishPassengers() {
+if (waitingCount() >= 3) return;
+
+for (int i = 0; i < PASSENGERS; i++) {
+if (!passengerActive[i]) {
+spawnPassenger(i);
+return;
+}
+}
+}
+
+// Step note 71: The following code continues this part of the taxi game.
+void resetPassengers() {
+for (int i = 0; i < PASSENGERS; i++) resetPassenger(i);
+carried = -1;
+}
+
+// Step note 72: The following code continues this part of the taxi game.
+// Step note 73: The following code continues this part of the taxi game.
+// -------------------- TRAFFIC --------------------
+
+// Step note 74: The following code continues this part of the taxi game.
+void resetCar(int i) {
+if (i % 2 == 0) {
+carX[i] = randomBetween(0, 19);
+carY[i] = (i % 4) * 5;
+carDirection[i] = LEFT_MOVE;
+}
+else {
+carX[i] = (i % 4) * 5;
+carY[i] = randomBetween(0, 19);
+carDirection[i] = UP;
+}
+
+if (!isRoad(carX[i], carY[i])) {
+carX[i] = 5;
+carY[i] = 0;
+}
+
+carColor[i] = i % 3;
+carDelay[i] = randomBetween(0, 3);
+}
+
+// Step note 75: The following code continues this part of the taxi game.
+// Step note 76: The following code continues this part of the taxi game.
+void createTraffic() {
+for (int i = 0; i < CARS; i++) resetCar(i);
+}
+
+// Step note 77: The following code continues this part of the taxi game.
+// -------------------- SCORES AND RESET --------------------
+
+// Step note 78: The following code continues this part of the taxi game.
+// Step note 79: The following code continues this part of the taxi game.
+void sortScores() {
+for (int i = 0; i < scoreCount - 1; i++) {
+for (int j = 0; j < scoreCount - i - 1; j++) {
+if (scorePoints[j] < scorePoints[j + 1]) {
+// Step note 80: The following code continues this part of the taxi game.
+int tempPoints = scorePoints[j];
+scorePoints[j] = scorePoints[j + 1];
+scorePoints[j + 1] = tempPoints;
+
+// Step note 81: The following code continues this part of the taxi game.
+// Step note 82: The following code continues this part of the taxi game.
+string tempName = scoreNames[j];
+scoreNames[j] = scoreNames[j + 1];
+scoreNames[j + 1] = tempName;
+}
+}
+}
+}
+
+// Step note 83: The following code continues this part of the taxi game.
+void addScore() {
+if (scoreSaved) return;
+
+if (scoreCount < 6) scoreCount++;
+scoreNames[scoreCount - 1] = playerName;
+scorePoints[scoreCount - 1] = points;
+sortScores();
+
+if (scoreCount > 5) scoreCount = 5;
+scoreSaved = true;
+}
+
+// GAME CONTROL, PLAYER ACTIONS AND PASSENGER MANAGEMENT
+
+// Step note 84: The following code continues this part of the taxi game.
+// Step note 85: The following code continues this part of the taxi game.
+void finishGame() {
+screen = RESULTS;
+autoDrive = false;
+addScore();
+}
+
+// Step note 86: The following code continues this part of the taxi game.
+void resetGame() {
+points = 0;
+lives = 3;
+timeLeft = SHIFT_TIME;
+delivered = 0;
+missed = 0;
+carried = -1;
+tick = trafficClock = passengerClock = collisionLock = messageClock = 0;
+autoDrive = false;
+scoreSaved = false;
+taxiX = 5;
+taxiY = 0;
+
+createCity();
+resetPassengers();
+createTraffic();
+
+for (int i = 0; i < 3; i++) replenishPassengers();
+}
+
+// Step note 87: The following code continues this part of the taxi game.
+// Step note 88: The following code continues this part of the taxi game.
+// -------------------- GAME ACTIONS --------------------
+
+// Step note 89: The following code continues this part of the taxi game.
+void collision() {
+if (collisionLock > 0) return;
+
+lives--;
+points -= 5;
+collisionLock = 25;
+say("Traffic collision! -5 points and one life.");
+
+if (lives <= 0) finishGame();
+}
+
+// Step note 90: The following code continues this part of the taxi game.
+// Step note 91: The following code continues this part of the taxi game.
+void checkCollision() {
+for (int i = 0; i < CARS; i++) {
+if (samePlace(carX[i], carY[i], taxiX, taxiY)) {
+collision();
+return;
+}
+}
+}
+
+// Step note 92: The following code continues this part of the taxi game.
+void checkPickup() {
+if (carried != -1) return;
+
+for (int i = 0; i < PASSENGERS; i++) {
+if (passengerActive[i] && passengerWaiting[i] &&
+samePlace(pickupX[i], pickupY[i], taxiX, taxiY)) {
+say("Passenger is here. Press SPACE to pick up.");
+return;
+}
+}
+}
+
+// Step note 93: The following code continues this part of the taxi game.
+// Step note 94: The following code continues this part of the taxi game.
+void pickupPassenger() {
+if (carried != -1) {
+say("You already have a passenger.");
+return;
+}
+
+for (int i = 0; i < PASSENGERS; i++) {
+if (passengerActive[i] && passengerWaiting[i] &&
+samePlace(pickupX[i], pickupY[i], taxiX, taxiY)) {
+passengerWaiting[i] = 0;
+passengerOnboard[i] = 1;
+carried = i;
+points += 5;
+say("Passenger picked up. Drive to the green marker.");
+return;
+}
+}
+
+points -= 2;
+say("There is no passenger on this tile. -2 points.");
+}
+
+// Step note 95: The following code continues this part of the taxi game.
+void dropPassenger() {
+if (carried == -1) {
+say("You are not carrying a passenger.");
+return;
+}
+
+// Step note 96: The following code continues this part of the taxi game.
+// Step note 97: The following code continues this part of the taxi game.
+int i = carried;
+if (!samePlace(destinationX[i], destinationY[i], taxiX, taxiY)) {
+points -= 3;
+say("Wrong drop-off location. -3 points.");
+return;
+}
+
+points += reward[i];
+delivered++;
+passengerActive[i] = 0;
+passengerWaiting[i] = 0;
+passengerOnboard[i] = 0;
+carried = -1;
+
+say("Passenger delivered! +" + to_string(reward[i]) + " points.");
+if (points >= TARGET) finishGame();
+}
+
+// Step note 98: The following code continues this part of the taxi game.
+void passengerAction() {
+if (carried == -1) pickupPassenger();
+else dropPassenger();
+}
+
+// Step note 99: The following code continues this part of the taxi game.
+// Step note 100: The following code continues this part of the taxi game.
+void moveTaxi(int direction) {
+if (screen != PLAYING) return;
+
