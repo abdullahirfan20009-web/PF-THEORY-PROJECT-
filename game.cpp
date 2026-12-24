@@ -326,7 +326,7 @@ int main(int argc, char* argv[]) {
 
     return 0;
 }
-// Added by: Muhammad Ahmad and Muhammad Abdullah
+// Added by: Muhammad Ahmad 
 // title: windows and game settings
 #include "util.h"
 #include <iostream>
@@ -365,7 +365,7 @@ int passengerActive[PASSENGERS], passengerWaiting[PASSENGERS];
 int passengerOnboard[PASSENGERS], patience[PASSENGERS], reward[PASSENGERS];
 
 
-// Added By Abdullah and Ahmad
+// Added By Abdullah 
 // Title: Global Game State, Leaderboard Arrays & Helper Functions
 // Traffic information is also stored in arrays.
 
@@ -454,7 +454,7 @@ return x >= 0 && x < COLS && y >= 0 && y < ROWS;
 
 }
 
-// Added By: Muhammad Ahmad and Muhammad Abdullah
+// Added By: Muhammad Ahmad 
 // Title: UTILITY FUNCTIONS AND HELPER FUNCTIONS
 
 // Step note 31: The following code continues this part of the taxi game.
@@ -514,3 +514,78 @@ centered(x + w / 2, y + h / 2 - 5, title, BLACK);
 // Step note 45: The following code continues this part of the taxi game.
 
 
+// Added By Abdullah
+// Title: City Map Generation and Road Navigation System
+// Step note 46: The following code continues this part of the taxi game.
+void clearCity() {
+for (int y = 0; y < ROWS; y++)
+for (int x = 0; x < COLS; x++)
+city[y][x] = ROAD;
+}
+
+// Step note 47: The following code continues this part of the taxi game.
+void roadRow(int row) {
+for (int x = 0; x < COLS; x++) city[row][x] = ROAD;
+}
+
+// Step note 48: The following code continues this part of the taxi game.
+// Step note 49: The following code continues this part of the taxi game.
+void roadColumn(int column) {
+for (int y = 0; y < ROWS; y++) city[y][column] = ROAD;
+}
+
+// Step note 50: The following code continues this part of the taxi game.
+void buildingBlock(int x, int y) {
+for (int row = y; row < y + 3; row++)
+for (int column = x; column < x + 3; column++)
+if (inside(column, row)) city[row][column] = BUILDING;
+}
+
+// Step note 51: The following code continues this part of the taxi game.
+// Step note 52: The following code continues this part of the taxi game.
+void createCity() {
+clearCity();
+
+for (int i = 0; i < ROWS; i++) {
+if (i % 5 != 0) {
+roadRow(i);
+roadColumn(i);
+}
+}
+
+for (int y = 1; y < ROWS; y += 5)
+for (int x = 1; x < COLS; x += 5)
+buildingBlock(x, y);
+
+roadRow(0);
+roadRow(5);
+roadRow(10);
+roadRow(15);
+roadColumn(0);
+roadColumn(5);
+roadColumn(10);
+roadColumn(15);
+roadColumn(19);
+
+city[2][2] = PARK;
+city[7][12] = HOSPITAL;
+city[12][7] = STATION;
+city[17][17] = PARK;
+}
+
+// Step note 53: The following code continues this part of the taxi game.
+bool isRoad(int x, int y) {
+return inside(x, y) && city[y][x] != BUILDING;
+}
+
+// Step note 54: The following code continues this part of the taxi game.
+// Step note 55: The following code continues this part of the taxi game.
+void nextPosition(int x, int y, int direction, int &newX, int &newY) {
+newX = x;
+newY = y;
+
+if (direction == UP) newY++;
+else if (direction == DOWN) newY--;
+else if (direction == LEFT_MOVE) newX--;
+else if (direction == RIGHT_MOVE) newX++;
+}
