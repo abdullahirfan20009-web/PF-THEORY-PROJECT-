@@ -894,4 +894,91 @@ else dropPassenger();
 // Step note 100: The following code continues this part of the taxi game.
 void moveTaxi(int direction) {
 if (screen != PLAYING) return;
+//added by muhammad abdullah 
+// title :Taxi Movement, Traffic Management and Passenger Handling System
 
+    // Step note 101: The following code continues this part of the taxi game.
+int newX, newY;
+nextPosition(taxiX, taxiY, direction, newX, newY);
+
+if (!isRoad(newX, newY)) {
+points--;
+say("Buildings and boundaries block the taxi. -1 point.");
+return;
+}
+
+taxiX = newX;
+taxiY = newY;
+checkCollision();
+checkPickup();
+
+if (carried != -1 &&
+samePlace(destinationX[carried], destinationY[carried], taxiX, taxiY))
+say("Destination reached. Press SPACE to deliver.");
+
+if (points >= TARGET) finishGame();
+}
+
+// Step note 102: The following code continues this part of the taxi game.
+// Step note 103: The following code continues this part of the taxi game.
+void moveCar(int i) {
+// Step note 104: The following code continues this part of the taxi game.
+int newX, newY;
+nextPosition(carX[i], carY[i], carDirection[i], newX, newY);
+
+if (!isRoad(newX, newY)) {
+if (carDirection[i] == LEFT_MOVE) carDirection[i] = RIGHT_MOVE;
+else if (carDirection[i] == RIGHT_MOVE) carDirection[i] = LEFT_MOVE;
+else if (carDirection[i] == UP) carDirection[i] = DOWN;
+else carDirection[i] = UP;
+
+nextPosition(carX[i], carY[i], carDirection[i], newX, newY);
+}
+
+if (isRoad(newX, newY)) {
+carX[i] = newX;
+carY[i] = newY;
+}
+}
+
+// Step note 105: The following code continues this part of the taxi game.
+// Step note 106: The following code continues this part of the taxi game.
+void updateTraffic() {
+trafficClock++;
+if (trafficClock < 5) return;
+trafficClock = 0;
+
+for (int i = 0; i < CARS; i++) {
+carDelay[i]++;
+if (carDelay[i] >= 2) {
+carDelay[i] = 0;
+moveCar(i);
+}
+}
+checkCollision();
+}
+
+// Step note 107: The following code continues this part of the taxi game.
+void updatePassengers() {
+passengerClock++;
+if (passengerClock >= 30) {
+passengerClock = 0;
+replenishPassengers();
+}
+
+if (tick % 10 == 0) {
+for (int i = 0; i < PASSENGERS; i++) {
+if (passengerActive[i] && passengerWaiting[i]) {
+patience[i]--;
+
+if (patience[i] <= 0) {
+passengerActive[i] = 0;
+passengerWaiting[i] = 0;
+missed++;
+points -= 5;
+say("A passenger left. -5 points.");
+}
+}
+}
+}
+}
