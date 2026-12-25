@@ -1047,4 +1047,62 @@ DrawSquare(sx, sy, CELL, colors[LIGHT_SKY_BLUE]);
 DrawRoundRect(sx + 5, sy + 6, 22, 20, colors[BLUE], 4);
 }
 }
+//added by muhammad abdullah 
+// title: game graphics rendering and visual display system
 
+
+// Step note 116: The following code continues this part of the taxi game.
+void drawCity() {
+for (int y = 0; y < ROWS; y++)
+for (int x = 0; x < COLS; x++)
+drawTile(x, y);
+}
+
+// Step note 117: The following code continues this part of the taxi game.
+// Step note 118: The following code continues this part of the taxi game.
+void drawGrid() {
+if (!gridVisible) return;
+
+for (int i = 0; i <= ROWS; i++) {
+DrawLine(LEFT, BOTTOM + i * CELL, LEFT + COLS * CELL,
+BOTTOM + i * CELL, 1, colors[GRAY]);
+DrawLine(LEFT + i * CELL, BOTTOM, LEFT + i * CELL,
+BOTTOM + ROWS * CELL, 1, colors[GRAY]);
+}
+}
+
+// Step note 119: The following code continues this part of the taxi game.
+void drawPassengers() {
+for (int i = 0; i < PASSENGERS; i++) {
+if (passengerActive[i] && passengerWaiting[i]) {
+DrawCircle(pixelX(pickupX[i]) + CELL / 2,
+pixelY(pickupY[i]) + CELL / 2, 10, colors[ORANGE]);
+}
+
+if (passengerActive[i] && passengerOnboard[i]) {
+// Step note 120: The following code continues this part of the taxi game.
+int x = pixelX(destinationX[i]) + CELL / 2;
+// Step note 121: The following code continues this part of the taxi game.
+// Step note 122: The following code continues this part of the taxi game.
+int y = pixelY(destinationY[i]) + CELL / 2;
+DrawCircle(x, y, 12, colors[GREEN]);
+DrawCircle(x, y, 7, colors[WHITE]);
+}
+}
+}
+
+// Step note 123: The following code continues this part of the taxi game.
+void drawTraffic() {
+for (int i = 0; i < CARS; i++) {
+// Step note 124: The following code continues this part of the taxi game.
+// Step note 125: The following code continues this part of the taxi game.
+int color = RED;
+if (carColor[i] == 1) color = BLUE;
+if (carColor[i] == 2) color = ORANGE;
+
+DrawRoundRect(pixelX(carX[i]) + 4, pixelY(carY[i]) + 6,
+24, 20, colors[color], 5);
+}
+}
+// Step note 126: The following code continues this part of the taxi game.
+void drawTaxi() {
