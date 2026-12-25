@@ -982,3 +982,69 @@ say("A passenger left. -5 points.");
 }
 }
 }
+
+
+// Added By Ahmad
+// Title: GAME UPDATE AND DRAWING FUNCTIONS
+
+// Step note 108: The following code continues this part of the taxi game.
+// Step note 109: The following code continues this part of the taxi game.
+void updateGame() {
+if (screen != PLAYING) return;
+
+tick++;
+if (tick >= 10) {
+tick = 0;
+timeLeft--;
+if (timeLeft <= 0) {
+timeLeft = 0;
+finishGame();
+return;
+}
+}
+
+updateTraffic();
+updatePassengers();
+
+if (collisionLock > 0) collisionLock--;
+if (messageClock > 0) messageClock--;
+
+if (points >= TARGET || lives <= 0 || timeLeft <= 0) finishGame();
+}
+
+// Step note 110: The following code continues this part of the taxi game.
+// -------------------- DRAWING --------------------
+
+// Step note 111: The following code continues this part of the taxi game.
+// Step note 112: The following code continues this part of the taxi game.
+void drawRoad(int x, int y) {
+DrawSquare(pixelX(x), pixelY(y), CELL, colors[WHITE]);
+}
+
+// Step note 113: The following code continues this part of the taxi game.
+void drawTile(int x, int y) {
+// Step note 114: The following code continues this part of the taxi game.
+// Step note 115: The following code continues this part of the taxi game.
+int sx = pixelX(x), sy = pixelY(y);
+
+if (city[y][x] == ROAD) {
+drawRoad(x, y);
+}
+else if (city[y][x] == BUILDING) {
+DrawSquare(sx, sy, CELL, colors[BLACK]);
+DrawRoundRect(sx + 3, sy + 3, 26, 26, colors[GRAY], 4);
+}
+else if (city[y][x] == PARK) {
+DrawSquare(sx, sy, CELL, colors[DARK_SEA_GREEN]);
+}
+else if (city[y][x] == HOSPITAL) {
+DrawSquare(sx, sy, CELL, colors[MISTY_ROSE]);
+DrawSquare(sx + 12, sy + 5, 8, colors[RED]);
+DrawSquare(sx + 5, sy + 12, 22, 8, colors[RED]);
+}
+else if (city[y][x] == STATION) {
+DrawSquare(sx, sy, CELL, colors[LIGHT_SKY_BLUE]);
+DrawRoundRect(sx + 5, sy + 6, 22, 20, colors[BLUE], 4);
+}
+}
+
