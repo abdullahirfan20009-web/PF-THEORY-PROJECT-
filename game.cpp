@@ -1364,6 +1364,52 @@ updateGame();
 glutPostRedisplay();
 glutTimerFunc(100, timer, 0);
 }
+// added by muhammad abbdullah
+//title:Game Initialization, Graphics Setup and Main Program Execution
+// Step note 156: The following code continues this part of the taxi game.
+void setCanvas(int width, int height) {
+glMatrixMode(GL_PROJECTION);
+glLoadIdentity();
+glOrtho(0, width, 0, height, -1, 1);
+glMatrixMode(GL_MODELVIEW);
+glLoadIdentity();
+}
+
+// Step note 157: The following code continues this part of the taxi game.
+// Step note 158: The following code continues this part of the taxi game.
+void initialize() {
+createCity();
+resetPassengers();
+taxiX = 5;
+taxiY = 0;
+taxiChoice = 0;
+points = 0;
+lives = 3;
+timeLeft = SHIFT_TIME;
+screen = MENU;
+}
+
+// Step note 159: The following code continues this part of the taxi game.
+int main(int argc, char *argv[]) {
+glutInit(&argc, argv);
+InitRandomizer();
+glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
+glutInitWindowPosition(50, 50);
+glutInitWindowSize(WIDTH, HEIGHT);
+glutCreateWindow("Rush Hour Taxi City");
+
+setCanvas(WIDTH, HEIGHT);
+initialize();
+
+glutDisplayFunc(display);
+glutKeyboardFunc(keyboard);
+glutSpecialFunc(specialKeys);
+glutMouseFunc(mouseClick);
+glutTimerFunc(100, timer, 0);
+glutMainLoop();
+
+return 0;
+}
 
 
 
