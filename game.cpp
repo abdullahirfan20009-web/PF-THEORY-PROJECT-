@@ -341,7 +341,7 @@ const int LEFT = 32, BOTTOM = 48;
 const int PASSENGERS = 5, CARS = 10;
 const int TARGET = 100, SHIFT_TIME = 180;
 
-// Simple numbers are used instead of enums.
+// Simple numbers are used.
 const int MENU = 0, PLAYING = 1, PAUSED = 2, HELP = 3, RESULTS = 4;
 const int ROAD = 0, BUILDING = 1, PARK = 2, HOSPITAL = 3, STATION = 4;
 const int UP = 0, DOWN = 1, LEFT_MOVE = 2, RIGHT_MOVE = 3;
@@ -1303,6 +1303,67 @@ glutPostRedisplay();
 }
 
 
+// Added By Ahmad
+// Title: Game Controls, User Input and Timer Management.
+
+
+// Step note 147: The following code continues this part of the taxi game.
+void specialKeys(int key, int x, int y) {
+if (screen != PLAYING) return;
+
+if (key == GLUT_KEY_UP) moveTaxi(UP);
+else if (key == GLUT_KEY_DOWN) moveTaxi(DOWN);
+else if (key == GLUT_KEY_LEFT) moveTaxi(LEFT_MOVE);
+else if (key == GLUT_KEY_RIGHT) moveTaxi(RIGHT_MOVE);
+
+glutPostRedisplay();
+}
+
+// Step note 148: The following code continues this part of the taxi game.
+// Step note 149: The following code continues this part of the taxi game.
+void menuClick(int x, int y) {
+// Step note 150: The following code continues this part of the taxi game.
+int drawY = HEIGHT - y;
+
+if (drawY >= 350 && drawY <= 410) {
+if (x >= 300 && x <= 425) taxiChoice = 0;
+else if (x >= 450 && x <= 575) taxiChoice = 1;
+else if (x >= 600 && x <= 725) taxiChoice = 2;
+}
+
+if (drawY >= 250 && drawY <= 310 && x >= 360 && x <= 660)
+startGame();
+
+if (drawY >= 170 && drawY <= 225 && x >= 360 && x <= 660)
+screen = HELP;
+}
+
+// Step note 151: The following code continues this part of the taxi game.
+// Step note 152: The following code continues this part of the taxi game.
+void mouseClick(int buttonCode, int state, int x, int y) {
+if (buttonCode != GLUT_LEFT_BUTTON || state != GLUT_DOWN) return;
+
+if (screen == MENU) menuClick(x, y);
+else if (screen == RESULTS) {
+// Step note 153: The following code continues this part of the taxi game.
+int drawY = HEIGHT - y;
+if (drawY >= 125 && drawY <= 180 && x >= 370 && x <= 650) {
+screen = MENU;
+typedName = playerName;
+}
+}
+else if (screen == HELP) screen = MENU;
+
+glutPostRedisplay();
+}
+
+// Step note 154: The following code continues this part of the taxi game.
+// Step note 155: The following code continues this part of the taxi game.
+void timer(int value) {
+updateGame();
+glutPostRedisplay();
+glutTimerFunc(100, timer, 0);
+}
 
 
 
