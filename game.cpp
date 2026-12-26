@@ -1106,3 +1106,140 @@ DrawRoundRect(pixelX(carX[i]) + 4, pixelY(carY[i]) + 6,
 }
 // Step note 126: The following code continues this part of the taxi game.
 void drawTaxi() {
+
+
+// Added By Ahmad
+// Title: Game Interface and Display Functions
+
+
+// Step note 127: The following code continues this part of the taxi game.
+// Step note 128: The following code continues this part of the taxi game.
+int color = YELLOW;
+if (taxiChoice == 1) color = RED;
+if (taxiChoice == 2) color = BLUE;
+
+DrawRoundRect(pixelX(taxiX) + 3, pixelY(taxiY) + 4,
+26, 24, colors[color], 6);
+}
+
+// Step note 129: The following code continues this part of the taxi game.
+void drawPlaying() {
+glClearColor(0.82, 0.88, 0.82, 1.0);
+glClear(GL_COLOR_BUFFER_BIT);
+
+drawCity();
+drawGrid();
+drawPassengers();
+drawTraffic();
+drawTaxi();
+
+panel(700, 38, 290, 760, DARK_OLIVE_GREEN);
+panel(710, 650, 270, 130, WHITE);
+panel(710, 485, 270, 150, WHITE);
+panel(710, 55, 270, 410, WHITE);
+
+textAt(725, 740, "RUSH HOUR TAXI CITY", BLACK);
+textAt(725, 700, "SCORE: " + to_string(points), BLUE);
+textAt(725, 670, "LIVES: " + to_string(lives), RED);
+textAt(725, 610, "TIME LEFT", BLACK);
+textAt(725, 575, to_string(timeLeft) + " seconds", BLUE);
+textAt(725, 445, "PASSENGER STATUS", BLACK);
+
+if (carried == -1) {
+textAt(725, 415, "No passenger onboard", BLACK);
+textAt(725, 385, "Find an orange marker", BLACK);
+}
+else {
+textAt(725, 415, "Passenger onboard", GREEN);
+textAt(725, 385, "Destination: " +
+to_string(destinationX[carried]) + "," +
+to_string(destinationY[carried]), BLACK);
+}
+
+textAt(LEFT, 18, message, messageClock > 0 ? RED : BLACK);
+glutSwapBuffers();
+}
+
+// Step note 130: The following code continues this part of the taxi game.
+// Step note 131: The following code continues this part of the taxi game.
+void drawTaxiPreview(int x, int y, int color) {
+DrawRoundRect(x, y, 70, 34, colors[color], 7);
+}
+
+// Step note 132: The following code continues this part of the taxi game.
+void drawMenu() {
+glClearColor(0.12, 0.18, 0.16, 1.0);
+glClear(GL_COLOR_BUFFER_BIT);
+
+panel(170, 110, 680, 620, DARK_OLIVE_GREEN);
+centered(510, 660, "RUSH HOUR TAXI CITY", WHITE);
+panel(270, 485, 480, 85, WHITE);
+centered(510, 535, "PLAYER NAME", BLACK);
+centered(510, 500, typedName.empty() ? "Type your name..." : typedName, BLUE);
+
+drawTaxiPreview(325, 365, YELLOW);
+drawTaxiPreview(475, 365, RED);
+drawTaxiPreview(625, 365, BLUE);
+centered(360, 345, "YELLOW", WHITE);
+centered(510, 345, "RED", WHITE);
+centered(660, 345, "BLUE", WHITE);
+
+button(360, 250, 300, 60, "START GAME", GREEN);
+button(360, 170, 300, 55, "HOW TO PLAY", ORANGE);
+glutSwapBuffers();
+}
+
+// Step note 133: The following code continues this part of the taxi game.
+// Step note 134: The following code continues this part of the taxi game.
+void drawHelp() {
+glClearColor(0.12, 0.18, 0.16, 1.0);
+glClear(GL_COLOR_BUFFER_BIT);
+
+panel(120, 90, 780, 670, DARK_OLIVE_GREEN);
+textAt(220, 630, "1. Enter your name and select a taxi.", WHITE);
+textAt(220, 585, "2. Drive only on the white roads.", WHITE);
+textAt(220, 540, "3. Orange circles are waiting passengers.", WHITE);
+textAt(220, 495, "4. Stand on a passenger and press SPACE.", WHITE);
+textAt(220, 450, "5. Reach the green destination marker.", WHITE);
+textAt(220, 405, "6. Press SPACE again to deliver the passenger.", WHITE);
+textAt(220, 360, "7. Avoid traffic cars and save your lives.", WHITE);
+textAt(220, 315, "8. Waiting passengers leave when patience runs out.", WHITE);
+textAt(220, 270, "9. Press G to show or hide the grid.", WHITE);
+textAt(220, 225, "10. Reach 100 points before time runs out.", WHITE);
+button(390, 130, 240, 55, "BACK TO MENU", GREEN);
+glutSwapBuffers();
+}
+
+// Step note 135: The following code continues this part of the taxi game.
+void drawResults() {
+glClearColor(0.10, 0.12, 0.10, 1.0);
+glClear(GL_COLOR_BUFFER_BIT);
+
+panel(190, 100, 640, 650, DARK_OLIVE_GREEN);
+centered(510, 680, points >= TARGET ? "YOU WIN!" : "SHIFT FINISHED", WHITE);
+centered(510, 390, "TOP FIVE DRIVERS", YELLOW);
+
+for (int i = 0; i < 5; i++) {
+// Step note 136: The following code continues this part of the taxi game.
+// Step note 137: The following code continues this part of the taxi game.
+string line = to_string(i + 1) + ". ";
+if (i < scoreCount)
+line += scoreNames[i] + " - " + to_string(scorePoints[i]);
+else
+line += "---";
+centered(510, 350 - i * 30, line, WHITE);
+}
+
+button(370, 125, 280, 55, "MAIN MENU", GREEN);
+glutSwapBuffers();
+}
+
+
+
+
+
+
+
+
+
+    
