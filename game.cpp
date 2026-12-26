@@ -1233,8 +1233,74 @@ centered(510, 350 - i * 30, line, WHITE);
 button(370, 125, 280, 55, "MAIN MENU", GREEN);
 glutSwapBuffers();
 }
+// Added by muhammad Abdullah
+// title:Game Screen Management, User Input and Keyboard Controls
+// Step note 138: The following code continues this part of the taxi game.
+void drawPaused() {
+drawPlaying();
+panel(300, 300, 420, 180, BLACK);
+centered(510, 430, "GAME PAUSED", WHITE);
+centered(510, 385, "Press P to continue", WHITE);
+centered(510, 340, "Press H for instructions", WHITE);
+glutSwapBuffers();
+}
 
+// Step note 139: The following code continues this part of the taxi game.
+// Step note 140: The following code continues this part of the taxi game.
+void display() {
+if (screen == MENU) drawMenu();
+else if (screen == PLAYING) drawPlaying();
+else if (screen == PAUSED) drawPaused();
+else if (screen == HELP) drawHelp();
+else if (screen == RESULTS) drawResults();
+}
 
+// Step note 141: The following code continues this part of the taxi game.
+// -------------------- INPUT --------------------
+
+// Step note 142: The following code continues this part of the taxi game.
+// Step note 143: The following code continues this part of the taxi game.
+void startGame() {
+playerName = typedName.empty() ? "Driver" : typedName;
+resetGame();
+screen = PLAYING;
+say("Your shift has started. Find a passenger!");
+}
+
+// Step note 144: The following code continues this part of the taxi game.
+void togglePause() {
+if (screen == PLAYING) screen = PAUSED;
+else if (screen == PAUSED) screen = PLAYING;
+}
+
+// Step note 145: The following code continues this part of the taxi game.
+// Step note 146: The following code continues this part of the taxi game.
+void keyboard(unsigned char key, int x, int y) {
+if (key == 27) exit(0);
+
+if (screen == MENU) {
+if (key == 8 || key == 127) {
+if (!typedName.empty()) typedName.pop_back();
+}
+else if (key >= 32 && key <= 126 && typedName.length() < 16) {
+typedName += (char)key;
+}
+}
+else if (screen == HELP) {
+if (key == 13) screen = MENU;
+}
+else if (screen == RESULTS) {
+if (key == 'r' || key == 'R') startGame();
+}
+else {
+if (key == ' ') passengerAction();
+if (key == 'p' || key == 'P') togglePause();
+if (key == 'g' || key == 'G') gridVisible = !gridVisible;
+if (key == 'h' || key == 'H') screen = HELP;
+}
+
+glutPostRedisplay();
+}
 
 
 
